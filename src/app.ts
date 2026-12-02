@@ -5,7 +5,7 @@ import dotenv from "dotenv";
 import path from "path";
 
 import db from "./db/index.ts";
-
+import orderRoutes from "./routes/orderRoutes.ts";
 import authRoutes from "./routes/authRoutes.ts";
 import categoryRoutes from "./routes/categoryRoutes.ts";
 import menuRoutes from "./routes/menuRoutes.ts";
@@ -29,6 +29,7 @@ app.use(express.json());
 // Routes
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use("/api/orders", orderRoutes);
 
 // Akses gambar yang sudah diupload
 app.use("/uploads", express.static(path.join(process.cwd(), "uploads")));
